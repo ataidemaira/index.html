@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSA Juçara — Relatório estatístico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,340;0,9..144,440;0,9..144,560;1,9..144,340;1,9..144,440&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#172619;
+    --ink-soft:#48594A;
+    --paper:#EFF1E7;
+    --paper-raised:#E2E5D5;
+    --paper-card:#F6F7F0;
+    --line: rgba(23,38,25,0.15);
+    --line-soft: rgba(23,38,25,0.08);
+    --forest:#2F4B37;
+    --forest-soft:#6C8870;
+    --jucara:#5C2A46;
+    --jucara-soft:#9A6E86;
+    --gold:#AD7F26;
+    --sage:#8FA888;
+    --dustyplum:#A9758F;
+
+    --font-display:'Fraunces', serif;
+    --font-body:'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+
+    --maxw: 1180px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  ::selection{ background:var(--forest); color:var(--paper); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40;
+    background:rgba(239,241,231,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:24px; padding:14px 0;
+  }
+  .site-mark{
+    font-family:var(--font-display); font-style:italic; font-weight:440;
+    font-size:1.05rem; letter-spacing:0.01em; white-space:nowrap;
+  }
+  .site-mark b{ font-style:normal; font-weight:560; }
+  nav.site-nav{ display:flex; gap:26px; font-size:0.85rem; }
+  nav.site-nav a{
+    text-decoration:none; color:var(--ink-soft); font-weight:500;
+    padding:4px 2px; border-bottom:1px solid transparent;
+  }
+  nav.site-nav a:hover, nav.site-nav a:focus-visible{ color:var(--ink); border-bottom-color:var(--forest); }
+  .site-readout{
+    font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-soft);
+    white-space:nowrap; letter-spacing:0.02em;
+  }
+  @media (max-width:760px){ .site-readout{ display:none; } }
+  @media (max-width:560px){ nav.site-nav{ display:none; } }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--forest); outline-offset:3px; border-radius:2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:76px 0 56px; }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:0.74rem; letter-spacing:0.09em;
+    text-transform:uppercase; color:var(--forest); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--forest); display:inline-block; }
+
+  h1.thesis{
+    font-family:var(--font-display); font-weight:440; font-style:normal;
+    font-size:clamp(2.1rem, 4.6vw, 3.6rem); line-height:1.08; letter-spacing:-0.01em;
+    margin:0 0 22px; max-width:16ch;
+  }
+  h1.thesis em{ font-style:italic; font-weight:440; color:var(--forest); }
+
+  .hero-sub{
+    font-size:1.06rem; color:var(--ink-soft); max-width:56ch; margin:0 0 40px;
+  }
+
+  .statstrip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:2px; overflow:hidden;
+  }
+  .stat{ background:var(--paper-card); padding:20px 22px; }
+  .stat .num{
+    font-family:var(--font-display); font-weight:440; font-size:2.1rem; color:var(--forest);
+    display:block; line-height:1;
+  }
+  .stat .num.zero{ color:var(--jucara); }
+  .stat .lbl{ font-size:0.78rem; color:var(--ink-soft); margin-top:8px; display:block; }
+  @media (max-width:760px){ .statstrip{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- section shells ---------- */
+  section.report{ padding:88px 0 40px; border-top:1px solid var(--line); }
+  .section-head{ display:flex; gap:28px; align-items:baseline; margin-bottom:16px; flex-wrap:wrap; }
+  .section-num{
+    font-family:var(--font-mono); font-size:0.85rem; color:var(--forest-soft);
+    letter-spacing:0.04em;
+  }
+  h2.section-title{
+    font-family:var(--font-display); font-weight:440; font-size:clamp(1.7rem,3vw,2.3rem);
+    margin:0; letter-spacing:-0.01em;
+  }
+  .section-intro{ max-width:70ch; color:var(--ink-soft); margin:18px 0 52px; font-size:1rem; }
+  .section-intro strong{ color:var(--ink); font-weight:600; }
+
+  h3.sub-title{
+    font-family:var(--font-body); font-weight:600; font-size:1rem;
+    text-transform:uppercase; letter-spacing:0.05em; color:var(--ink);
+    margin:0 0 6px;
+  }
+  .subsection{ margin-bottom:64px; }
+  .subsection-note{ font-size:0.88rem; color:var(--ink-soft); margin:0 0 28px; max-width:62ch; }
+
+  /* ---------- legend ---------- */
+  .legend{ display:flex; gap:20px; flex-wrap:wrap; margin:0 0 24px; font-size:0.82rem; color:var(--ink-soft); }
+  .legend .lg-item{ display:flex; align-items:center; gap:7px; }
+  .lg-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .lg-dot.nao{ background:var(--jucara); }
+  .lg-dot.part{ background:var(--forest); }
+
+  /* ---------- theme panel (groups of variables) ---------- */
+  .theme-panel{ margin-bottom:34px; }
+  .theme-panel-title{
+    font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.07em; text-transform:uppercase;
+    color:var(--jucara); margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- dumbbell rows ---------- */
+  .dumbbell-row{
+    display:grid; grid-template-columns:200px 1fr 128px; align-items:center;
+    gap:18px; padding:11px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .dumbbell-row:last-child{ border-bottom:none; }
+  .dumbbell-label{ display:flex; flex-direction:column; }
+  .dumbbell-name{ font-size:0.88rem; font-weight:500; }
+  .dumbbell-unit{ font-size:0.72rem; color:var(--ink-soft); font-family:var(--font-mono); }
+  .dumbbell-chart{ min-width:0; }
+  .mini-chart{ width:100%; height:20px; display:block; overflow:visible; }
+  .mc-baseline{ stroke:var(--line); stroke-width:1; }
+  .mc-zero{ stroke:var(--line); stroke-width:1; stroke-dasharray:1.4 1.4; }
+  .mc-sd{ stroke-width:1.4; opacity:0.55; }
+  .mc-sd-nao{ stroke:var(--jucara-soft); }
+  .mc-sd-part{ stroke:var(--forest-soft); }
+  .mc-link{ stroke:var(--line); stroke-width:1; }
+  .mc-dot{ stroke:var(--paper); stroke-width:1.1; }
+  .mc-dot-nao{ fill:var(--jucara); }
+  .mc-dot-part{ fill:var(--forest); }
+  .mc-ci{ stroke:var(--ink-soft); stroke-width:1.3; }
+  .mc-cap{ stroke:var(--ink-soft); stroke-width:1.3; }
+  .mc-dot-est{ fill:var(--ink); stroke:var(--paper); stroke-width:1.2; }
+  .mini-chart-empty{ opacity:0.35; }
+
+  .dumbbell-readout{ font-family:var(--font-mono); font-size:0.78rem; text-align:right; white-space:nowrap; }
+  .dumbbell-readout .r-nao{ color:var(--jucara); }
+  .dumbbell-readout .r-part{ color:var(--forest); }
+  .dumbbell-readout .r-sep{ color:var(--ink-soft); margin:0 3px; }
+
+  @media (max-width:680px){
+    .dumbbell-row{ grid-template-columns:1fr; gap:6px; padding:14px 0; }
+    .dumbbell-readout{ text-align:left; }
+  }
+
+  /* ---------- categorical bars ---------- */
+  .categ-card{
+    background:var(--paper-card); border:1px solid var(--line); border-radius:3px;
+    padding:18px 20px 16px; margin-bottom:14px;
+  }
+  .categ-card-title{ font-size:0.88rem; font-weight:600; margin:0 0 12px; }
+  .stackrow{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .stackrow .stack-lbl{
+    width:150px; flex:0 0 auto; font-size:0.72rem; color:var(--ink-soft); font-family:var(--font-mono);
+  }
+  .stackbar{
+    flex:1; display:flex; height:16px; border-radius:2px; overflow:hidden;
+    background:var(--paper-raised);
+  }
+  .stackseg{ height:100%; }
+  .categ-legend{ display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:12px; }
+  .categ-legend .lg-item{ font-size:0.74rem; }
+  .categ-legend .lg-dot{ width:8px; height:8px; }
+  .categ-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; }
+  @media (max-width:760px){ .categ-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- forest plot rows ---------- */
+  .forest-row{
+    display:grid; grid-template-columns:220px 1fr 180px; align-items:center;
+    gap:18px; padding:12px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .forest-row:last-child{ border-bottom:none; }
+  .forest-name{ font-size:0.88rem; font-weight:500; }
+  .forest-test{ font-size:0.7rem; color:var(--ink-soft); font-family:var(--font-mono); margin-top:2px; }
+  .forest-readout{ font-family:var(--font-mono); font-size:0.78rem; text-align:right; }
+  .forest-readout .fp{ font-weight:500; }
+  .forest-readout .fp-ns{ color:var(--ink-soft); }
+  .forest-readout .fest{ display:block; color:var(--ink); }
+  .forest-readout .fci{ display:block; color:var(--ink-soft); font-size:0.72rem; margin-top:2px; }
+  @media (max-width:680px){
+    .forest-row{ grid-template-columns:1fr; gap:6px; }
+    .forest-readout{ text-align:left; }
+  }
+
+  .forest-axis{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-soft); padding:2px 0 10px; }
+  .forest-refs{ position:relative; height:0; }
+
+  /* ---------- callout ---------- */
+  .callout{
+    border-left:2px solid var(--jucara); padding:4px 0 4px 20px; margin:0 0 40px;
+    max-width:70ch; font-size:0.94rem; color:var(--ink-soft);
+  }
+  .callout strong{ color:var(--ink); }
+
+  /* ---------- data table (appendix) ---------- */
+  details.appendix{ margin-top:10px; }
+  details.appendix > summary{
+    cursor:pointer; font-family:var(--font-mono); font-size:0.76rem; color:var(--forest);
+    letter-spacing:0.03em; padding:10px 0; list-style:none; display:flex; align-items:center; gap:8px;
+  }
+  details.appendix > summary::-webkit-details-marker{ display:none; }
+  details.appendix > summary::before{ content:"+"; font-size:0.95rem; }
+  details.appendix[open] > summary::before{ content:"–"; }
+  .table-scroll{ overflow-x:auto; margin-top:8px; }
+  table.data{
+    border-collapse:collapse; width:100%; font-family:var(--font-mono); font-size:0.74rem;
+    min-width:720px;
+  }
+  table.data th{
+    text-align:left; font-weight:500; color:var(--ink-soft); text-transform:uppercase;
+    letter-spacing:0.03em; font-size:0.66rem; padding:8px 12px; border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  table.data td{ padding:7px 12px; border-bottom:1px solid var(--line-soft); white-space:nowrap; }
+  table.data tr:hover td{ background:var(--paper-raised); }
+
+  /* ---------- footer ---------- */
+  footer.site{ border-top:1px solid var(--line); padding:40px 0 60px; margin-top:40px; }
+  .footer-grid{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .footer-note{ font-size:0.8rem; color:var(--ink-soft); max-width:52ch; }
+  .footer-mark{ font-family:var(--font-display); font-style:italic; font-size:0.95rem; color:var(--forest); }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-bar">
+    <span class="site-mark"><b>PSA Juçara</b> · relatório estatístico</span>
+    <nav class="site-nav">
+      <a href="#descritiva">Estatística descritiva</a>
+      <a href="#inferencial">Análise inferencial</a>
+    </nav>
+    <span class="site-readout">n = 21 · 16 particip. · 5 não particip.</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Projeto PUB · Mata Atlântica, Vale do Ribeira</p>
+    <h1 class="thesis">Participantes e não participantes do PSA Juçara têm, hoje, <em>o mesmo perfil</em> socioeconômico.</h1>
+    <p class="hero-sub">Comparação entre agricultores familiares participantes e não participantes do programa de Pagamento por Serviços Ambientais da palmeira-juçara, cobrindo perfil sociodemográfico, renda, organização social, valores e comportamento pró-ambiental.</p>
+    <div class="statstrip">
+      <div class="stat"><span class="num">21</span><span class="lbl">agricultores entrevistados</span></div>
+      <div class="stat"><span class="num">16 / 5</span><span class="lbl">participantes / não participantes</span></div>
+      <div class="stat"><span class="num">37</span><span class="lbl">comparações estatísticas</span></div>
+      <div class="stat"><span class="num zero">0</span><span class="lbl">diferenças significativas (p&lt;0,05)</span></div>
+    </div>
+  </div>
+
+  <section class="report" id="descritiva">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Estatística descritiva</h2>
+      </div>
+      <p class="section-intro">Perfil dos dois grupos, variável por variável. Para as <strong>variáveis quantitativas</strong>, cada linha compara a média (ponto) e o desvio padrão (traço) de não participantes e participantes na mesma escala. Para as <strong>variáveis categóricas</strong>, as barras mostram a proporção de respondentes em cada categoria, por grupo.</p>
+
+      <div class="subsection" id="descritiva-quant">
+        <h3 class="sub-title">Variáveis quantitativas</h3>
+        <p class="subsection-note">Médias e desvios padrão por grupo. A escala de cada linha é própria da variável — não compare a posição entre linhas diferentes, só entre os dois pontos de uma mesma linha.</p>
+        <div class="legend">
+          <span class="lg-item"><span class="lg-dot nao"></span>Não participante</span>
+          <span class="lg-item"><span class="lg-dot part"></span>Participante</span>
+        </div>
+        <div id="quant-desc-panels"></div>
+      </div>
+
+      <div class="subsection" id="descritiva-categ">
+        <h3 class="sub-title">Variáveis categóricas</h3>
+        <p class="subsection-note">Proporção de respondentes em cada categoria, por grupo. Cada par de barras soma 100% dentro do próprio grupo.</p>
+        <div id="categ-desc-panels"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="report" id="inferencial">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Análise inferencial</h2>
+      </div>
+      <p class="section-intro">Teste de normalidade (Shapiro-Wilk) define o teste de comparação para variáveis quantitativas — <em>t</em> de Student/Welch quando normal, Wilcoxon/Mann-Whitney quando não. Variáveis categóricas usam qui-quadrado ou teste exato de Fisher, conforme a frequência esperada. Ao lado de cada teste, o <strong>tamanho de efeito</strong> (d de Cohen ou V de Cramér) com IC 95% por bootstrap.</p>
+
+      <div class="callout">
+        <strong>Nenhuma das 37 comparações foi estatisticamente significativa (p&nbsp;&lt;&nbsp;0,05).</strong> Com apenas 5 casos no grupo controle, o poder estatístico é baixo — "não significativo" aqui não equivale a "sem diferença real". Por isso os gráficos abaixo priorizam o tamanho do efeito e seu intervalo de confiança, não só o valor-p.
+      </div>
+
+      <div class="subsection" id="inferencial-quant">
+        <h3 class="sub-title">Variáveis quantitativas — d de Cohen</h3>
+        <p class="subsection-note">Ponto = tamanho do efeito estimado; traço = intervalo de confiança de 95% (bootstrap). Valores positivos indicam médias maiores entre participantes.</p>
+        <div class="forest-axis" id="forest-quant-axis"></div>
+        <div id="forest-quant-rows"></div>
+        <details class="appendix">
+          <summary>Ver tabela completa (testes, estatística, valor-p)</summary>
+          <div class="table-scroll"><table class="data" id="table-quant"></table></div>
+        </details>
+      </div>
+
+      <div class="subsection" id="inferencial-categ">
+        <h3 class="sub-title">Variáveis categóricas — V de Cramér</h3>
+        <p class="subsection-note">Ponto = tamanho do efeito estimado (0 a 1); traço = intervalo de confiança de 95% (bootstrap). Linhas de referência em 0,1 / 0,3 / 0,5 (pequeno / médio / grande).</p>
+        <div class="forest-axis" id="forest-categ-axis"></div>
+        <div id="forest-categ-rows"></div>
+        <details class="appendix">
+          <summary>Ver tabela completa (testes, estatística, valor-p)</summary>
+          <div class="table-scroll"><table class="data" id="table-categ"></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <span class="footer-mark">PSA Juçara</span>
+    <p class="footer-note">Testes rodados em R (seção 3.5 do Projeto PUB): Shapiro-Wilk, t de Student/Welch, Wilcoxon/Mann-Whitney, qui-quadrado, exato de Fisher. Tamanhos de efeito e intervalos de confiança calculados por bootstrap (2.000 reamostragens). Relatório gerado a partir de <code>resultados_secao_3_5_PSA_Jucara.xlsx</code>.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="report-data">
+{"meta": {"n_total": 21, "n_part": 16, "n_nao": 5}, "quant_desc": [{"variavel": "age", "psa_grupo": "Nao participante", "n": 5, "media": 50.2, "mediana": 58.0, "dp": 18.3084679861533, "minimo": 26.0, "maximo": 69.0, "amplitude": 43}, {"variavel": "age", "psa_grupo": "Participante", "n": 16, "media": 52.8125, "mediana": 49.5, "dp": 14.2978728021572, "minimo": 33.0, "maximo": 79.0, "amplitude": 46}, {"variavel": "assoc_years", "psa_grupo": "Nao participante", "n": 5, "media": 7.2, "mediana": 0.0, "dp": 9.85900603509299, "minimo": 0.0, "maximo": 18.0, "amplitude": 18}, {"variavel": "assoc_years", "psa_grupo": "Participante", "n": 16, "media": 8.0625, "mediana": 0.0, "dp": 10.0761682531936, "minimo": 0.0, "maximo": 27.0, "amplitude": 27}, {"variavel": "coop_years", "psa_grupo": "Nao participante", "n": 5, "media": 4.2, "mediana": 0.0, "dp": 9.39148550549912, "minimo": 0.0, "maximo": 21.0, "amplitude": 21}, {"variavel": "coop_years", "psa_grupo": "Participante", "n": 16, "media": 3.0625, "mediana": 0.0, "dp": 8.60595723902925, "minimo": 0.0, "maximo": 30.0, "amplitude": 30}, {"variavel": "edu_years", "psa_grupo": "Nao participante", "n": 5, "media": 7.6, "mediana": 9.0, "dp": 5.12835256198323, "minimo": 0.0, "maximo": 12.0, "amplitude": 12}, {"variavel": "edu_years", "psa_grupo": "Participante", "n": 16, "media": 7.0625, "mediana": 5.0, "dp": 5.29740502510427, "minimo": 0.0, "maximo": 16.0, "amplitude": 16}, {"variavel": "hhsize", "psa_grupo": "Nao participante", "n": 5, "media": 2.4, "mediana": 2.0, "dp": 0.894427190999916, "minimo": 2.0, "maximo": 4.0, "amplitude": 2}, {"variavel": "hhsize", "psa_grupo": "Participante", "n": 16, "media": 2.6875, "mediana": 3.0, "dp": 1.13834675443528, "minimo": 1.0, "maximo": 4.0, "amplitude": 3}, {"variavel": "inc_agri", "psa_grupo": "Nao participante", "n": 5, "media": 1112.4, "mediana": 1290.0, "dp": 1058.55032946006, "minimo": 0.0, "maximo": 2400.0, "amplitude": 2400}, {"variavel": "inc_agri", "psa_grupo": "Participante", "n": 16, "media": 2383.75, "mediana": 120.0, "dp": 5281.61196984406, "minimo": 0.0, "maximo": 21000.0, "amplitude": 21000}, {"variavel": "inc_animal", "psa_grupo": "Nao participante", "n": 5, "media": 4000.0, "mediana": 0.0, "dp": 8944.27190999916, "minimo": 0.0, "maximo": 20000.0, "amplitude": 20000}, {"variavel": "inc_animal", "psa_grupo": "Participante", "n": 16, "media": 1005.0, "mediana": 0.0, "dp": 2792.0959868887, "minimo": 0.0, "maximo": 10800.0, "amplitude": 10800}, {"variavel": "inc_aniprod", "psa_grupo": "Nao participante", "n": 5, "media": 60.0, "mediana": 0.0, "dp": 134.164078649987, "minimo": 0.0, "maximo": 300.0, "amplitude": 300}, {"variavel": "inc_aniprod", "psa_grupo": "Participante", "n": 16, "media": 4387.5, "mediana": 325.0, "dp": 6109.95089996638, "minimo": 0.0, "maximo": 18000.0, "amplitude": 18000}, {"variavel": "inc_fishing", "psa_grupo": "Nao participante", "n": 5, "media": 0.0, "mediana": 0.0, "dp": 0.0, "minimo": 0.0, "maximo": 0.0, "amplitude": 0}, {"variavel": "inc_fishing", "psa_grupo": "Participante", "n": 16, "media": 0.0, "mediana": 0.0, "dp": 0.0, "minimo": 0.0, "maximo": 0.0, "amplitude": 0}, {"variavel": "inc_forestprod", "psa_grupo": "Nao participante", "n": 5, "media": 0.0, "mediana": 0.0, "dp": 0.0, "minimo": 0.0, "maximo": 0.0, "amplitude": 0}, {"variavel": "inc_forestprod", "psa_grupo": "Participante", "n": 16, "media": 0.0, "mediana": 0.0, "dp": 0.0, "minimo": 0.0, "maximo": 0.0, "amplitude": 0}, {"variavel": "inc_jucara", "psa_grupo": "Nao participante", "n": 5, "media": 280.0, "mediana": 0.0, "dp": 571.839138219832, "minimo": 0.0, "maximo": 1300.0, "amplitude": 1300}, {"variavel": "inc_jucara", "psa_grupo": "Participante", "n": 16, "media": 3535.0, "mediana": 0.0, "dp": 13980.4196408167, "minimo": 0.0, "maximo": 55960.0, "amplitude": 55960}, {"variavel": "inc_month", "psa_grupo": "Nao participante", "n": 5, "media": 5537.46666666667, "mediana": 4300.0, "dp": 2793.32595066646, "minimo": 3366.66666666667, "maximo": 10296.6666666667, "amplitude": 6930}, {"variavel": "inc_month", "psa_grupo": "Participante", "n": 16, "media": 5863.95833333333, "mediana": 4116.66666666667, "dp": 5983.06402597272, "minimo": 700.0, "maximo": 26000.0, "amplitude": 25300}, {"variavel": "inc_nonlabor", "psa_grupo": "Nao participante", "n": 5, "media": 2760.0, "mediana": 3200.0, "dp": 1899.4736112934, "minimo": 0.0, "maximo": 4800.0, "amplitude": 4800}, {"variavel": "inc_nonlabor", "psa_grupo": "Participante", "n": 16, "media": 1384.375, "mediana": 675.0, "dp": 1630.10416333845, "minimo": 0.0, "maximo": 4800.0, "amplitude": 4800}, {"variavel": "inc_otherprod", "psa_grupo": "Nao participante", "n": 5, "media": 2160.0, "mediana": 0.0, "dp": 3309.53168892519, "minimo": 0.0, "maximo": 7500.0, "amplitude": 7500}, {"variavel": "inc_otherprod", "psa_grupo": "Participante", "n": 16, "media": 143.75, "mediana": 0.0, "dp": 500.62460986252, "minimo": 0.0, "maximo": 2000.0, "amplitude": 2000}, {"variavel": "inc_pulp", "psa_grupo": "Nao participante", "n": 5, "media": 0.0, "mediana": 0.0, "dp": 0.0, "minimo": 0.0, "maximo": 0.0, "amplitude": 0}, {"variavel": "inc_pulp", "psa_grupo": "Participante", "n": 16, "media": 1553.75, "mediana": 0.0, "dp": 6215.0, "minimo": 0.0, "maximo": 24860.0, "amplitude": 24860}, {"variavel": "inc_seeds", "psa_grupo": "Nao participante", "n": 4, "media": 350.0, "mediana": 50.0, "dp": 635.085296108588, "minimo": 0.0, "maximo": 1300.0, "amplitude": 1300}, {"variavel": "inc_seeds", "psa_grupo": "Participante", "n": 16, "media": 1981.25, "mediana": 0.0, "dp": 7765.75549018467, "minimo": 0.0, "maximo": 31100.0, "amplitude": 31100}, {"variavel": "inc_service", "psa_grupo": "Nao participante", "n": 5, "media": 1000.0, "mediana": 0.0, "dp": 2236.06797749979, "minimo": 0.0, "maximo": 5000.0, "amplitude": 5000}, {"variavel": "inc_service", "psa_grupo": "Participante", "n": 16, "media": 5518.75, "mediana": 0.0, "dp": 14889.7825706086, "minimo": 0.0, "maximo": 60000.0, "amplitude": 60000}, {"variavel": "insv_scale", "psa_grupo": "Nao participante", "n": 5, "media": 17.2, "mediana": 17.0, "dp": 2.48997991959775, "minimo": 15.0, "maximo": 21.0, "amplitude": 6}, {"variavel": "insv_scale", "psa_grupo": "Participante", "n": 16, "media": 18.75, "mediana": 19.0, "dp": 2.2949219304078, "minimo": 13.0, "maximo": 21.0, "amplitude": 8}, {"variavel": "intent_pulp_scale", "psa_grupo": "Nao participante", "n": 5, "media": 7.2, "mediana": 3.0, "dp": 6.26099033699941, "minimo": 3.0, "maximo": 17.0, "amplitude": 14}, {"variavel": "intent_pulp_scale", "psa_grupo": "Participante", "n": 16, "media": 9.5, "mediana": 6.0, "dp": 6.89927532426414, "minimo": 3.0, "maximo": 21.0, "amplitude": 18}, {"variavel": "intent_seeds_scale", "psa_grupo": "Nao participante", "n": 5, "media": 9.0, "mediana": 8.0, "dp": 6.74536878161602, "minimo": 3.0, "maximo": 19.0, "amplitude": 16}, {"variavel": "intent_seeds_scale", "psa_grupo": "Participante", "n": 16, "media": 11.9375, "mediana": 14.0, "dp": 6.74753041242992, "minimo": 3.0, "maximo": 21.0, "amplitude": 18}, {"variavel": "rv_scale", "psa_grupo": "Nao participante", "n": 5, "media": 48.4, "mediana": 49.0, "dp": 0.894427190999916, "minimo": 47.0, "maximo": 49.0, "amplitude": 2}, {"variavel": "rv_scale", "psa_grupo": "Participante", "n": 16, "media": 47.0625, "mediana": 48.0, "dp": 3.3360405672993, "minimo": 37.0, "maximo": 49.0, "amplitude": 12}], "categ_desc": [{"variavel": "gender", "categoria": 0, "psa_grupo": "Nao participante", "n": 3, "proporcao": 0.6}, {"variavel": "gender", "categoria": 1, "psa_grupo": "Nao participante", "n": 2, "proporcao": 0.4}, {"variavel": "gender", "categoria": 0, "psa_grupo": "Participante", "n": 9, "proporcao": 0.562}, {"variavel": "gender", "categoria": 1, "psa_grupo": "Participante", "n": 7, "proporcao": 0.438}, {"variavel": "cons_unit", "categoria": 2, "psa_grupo": "Nao participante", "n": 3, "proporcao": 0.6}, {"variavel": "cons_unit", "categoria": 4, "psa_grupo": "Nao participante", "n": 2, "proporcao": 0.4}, {"variavel": "cons_unit", "categoria": 2, "psa_grupo": "Participante", "n": 9, "proporcao": 0.562}, {"variavel": "cons_unit", "categoria": 3, "psa_grupo": "Participante", "n": 2, "proporcao": 0.125}, {"variavel": "cons_unit", "categoria": 4, "psa_grupo": "Participante", "n": 5, "proporcao": 0.312}, {"variavel": "commid", "categoria": 2, "psa_grupo": "Nao participante", "n": 3, "proporcao": 0.6}, {"variavel": "commid", "categoria": 42, "psa_grupo": "Nao participante", "n": 2, "proporcao": 0.4}, {"variavel": "commid", "categoria": 2, "psa_grupo": "Participante", "n": 9, "proporcao": 0.562}, {"variavel": "commid", "categoria": 3, "psa_grupo": "Participante", "n": 2, "proporcao": 0.125}, {"variavel": "commid", "categoria": 41, "psa_grupo": "Participante", "n": 4, "proporcao": 0.25}, {"variavel": "commid", "categoria": 42, "psa_grupo": "Participante", "n": 1, "proporcao": 0.062}, {"variavel": "quilombola", "categoria": 0, "psa_grupo": "Nao participante", "n": 4, "proporcao": 0.8}, {"variavel": "quilombola", "categoria": 1, "psa_grupo": "Nao participante", "n": 1, "proporcao": 0.2}, {"variavel": "quilombola", "categoria": 0, "psa_grupo": "Participante", "n": 9, "proporcao": 0.562}, {"variavel": "quilombola", "categoria": 1, "psa_grupo": "Participante", "n": 7, "proporcao": 0.438}, {"variavel": "water_type", "categoria": 4, "psa_grupo": "Nao participante", "n": 5, "proporcao": 1.0}, {"variavel": "water_type", "categoria": 1, "psa_grupo": "Participante", "n": 1, "proporcao": 0.062}, {"variavel": "water_type", "categoria": 4, "psa_grupo": "Participante", "n": 15, "proporcao": 0.938}, {"variavel": "energy_type", "categoria": 1, "psa_grupo": "Nao participante", "n": 5, "proporcao": 1.0}, {"variavel": "energy_type", "categoria": 1, "psa_grupo": "Participante", "n": 15, "proporcao": 0.938}, {"variavel": "energy_type", "categoria": 2, "psa_grupo": "Participante", "n": 1, "proporcao": 0.062}, {"variavel": "hh_finances", "categoria": 1, "psa_grupo": "Nao participante", "n": 1, "proporcao": 0.2}, {"variavel": "hh_finances", "categoria": 2, "psa_grupo": "Nao participante", "n": 4, "proporcao": 0.8}, {"variavel": "hh_finances", "categoria": 0, "psa_grupo": "Participante", "n": 3, "proporcao": 0.188}, {"variavel": "hh_finances", "categoria": 1, "psa_grupo": "Participante", "n": 6, "proporcao": 0.375}, {"variavel": "hh_finances", "categoria": 2, "psa_grupo": "Participante", "n": 7, "proporcao": 0.438}, {"variavel": "hh_decisions", "categoria": 1, "psa_grupo": "Nao participante", "n": 1, "proporcao": 0.2}, {"variavel": "hh_decisions", "categoria": 2, "psa_grupo": "Nao participante", "n": 4, "proporcao": 0.8}, {"variavel": "hh_decisions", "categoria": 0, "psa_grupo": "Participante", "n": 3, "proporcao": 0.188}, {"variavel": "hh_decisions", "categoria": 1, "psa_grupo": "Participante", "n": 5, "proporcao": 0.312}, {"variavel": "hh_decisions", "categoria": 2, "psa_grupo": "Participante", "n": 8, "proporcao": 0.5}, {"variavel": "near_jucara", "categoria": 1, "psa_grupo": "Nao participante", "n": 5, "proporcao": 1.0}, {"variavel": "near_jucara", "categoria": 0, "psa_grupo": "Participante", "n": 1, "proporcao": 0.062}, {"variavel": "near_jucara", "categoria": 1, "psa_grupo": "Participante", "n": 15, "proporcao": 0.938}, {"variavel": "member_coop", "categoria": 0, "psa_grupo": "Nao participante", "n": 4, "proporcao": 0.8}, {"variavel": "member_coop", "categoria": 1, "psa_grupo": "Nao participante", "n": 1, "proporcao": 0.2}, {"variavel": "member_coop", "categoria": 0, "psa_grupo": "Participante", "n": 13, "proporcao": 0.812}, {"variavel": "member_coop", "categoria": 1, "psa_grupo": "Participante", "n": 3, "proporcao": 0.188}, {"variavel": "member_assoc", "categoria": 0, "psa_grupo": "Nao participante", "n": 1, "proporcao": 0.2}, {"variavel": "member_assoc", "categoria": 1, "psa_grupo": "Nao participante", "n": 4, "proporcao": 0.8}, {"variavel": "member_assoc", "categoria": 0, "psa_grupo": "Participante", "n": 6, "proporcao": 0.375}, {"variavel": "member_assoc", "categoria": 1, "psa_grupo": "Participante", "n": 10, "proporcao": 0.625}, {"variavel": "payment_bf", "categoria": 0, "psa_grupo": "Nao participante", "n": 5, "proporcao": 1.0}, {"variavel": "payment_bf", "categoria": 0, "psa_grupo": "Participante", "n": 10, "proporcao": 0.625}, {"variavel": "payment_bf", "categoria": 1, "psa_grupo": "Participante", "n": 6, "proporcao": 0.375}, {"variavel": "payment_retire", "categoria": 0, "psa_grupo": "Nao participante", "n": 1, "proporcao": 0.2}, {"variavel": "payment_retire", "categoria": 1, "psa_grupo": "Nao participante", "n": 4, "proporcao": 0.8}, {"variavel": "payment_retire", "categoria": 0, "psa_grupo": "Participante", "n": 11, "proporcao": 0.688}, {"variavel": "payment_retire", "categoria": 1, "psa_grupo": "Participante", "n": 5, "proporcao": 0.312}, {"variavel": "payment_support", "categoria": 0, "psa_grupo": "Nao participante", "n": 5, "proporcao": 1.0}, {"variavel": "payment_support", "categoria": 0, "psa_grupo": "Participante", "n": 15, "proporcao": 0.938}, {"variavel": "payment_support", "categoria": 1, "psa_grupo": "Participante", "n": 1, "proporcao": 0.062}, {"variavel": "sell_seeds", "categoria": 0, "psa_grupo": "Nao participante", "n": 3, "proporcao": 0.6}, {"variavel": "sell_seeds", "categoria": 1, "psa_grupo": "Nao participante", "n": 2, "proporcao": 0.4}, {"variavel": "sell_seeds", "categoria": 0, "psa_grupo": "Participante", "n": 14, "proporcao": 0.875}, {"variavel": "sell_seeds", "categoria": 1, "psa_grupo": "Participante", "n": 2, "proporcao": 0.125}, {"variavel": "sell_pulp", "categoria": 0, "psa_grupo": "Nao participante", "n": 5, "proporcao": 1.0}, {"variavel": "sell_pulp", "categoria": 0, "psa_grupo": "Participante", "n": 15, "proporcao": 0.938}, {"variavel": "sell_pulp", "categoria": 1, "psa_grupo": "Participante", "n": 1, "proporcao": 0.062}], "quant_inf": [{"variavel": "age", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.444345374371826, "p_shapiro_part": 0.508633684952531, "distribuicao": "Normal", "teste_usado": "t de Student", "estatistica": -0.334799821971203, "gl": 19.0, "p_valor": 0.741443929361559, "d_cohen": 0.171533864609548, "d_ic_2.5": -0.975637437628623, "d_ic_97.5": 1.33985322348575, "observacao": null, "significativo": 0.0}, {"variavel": "hhsize", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.000130978175851881, "p_shapiro_part": 0.0216971147606739, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 33.5, "gl": null, "p_valor": 0.604234284794995, "d_cohen": 0.263390688686603, "d_ic_2.5": -0.581953148779586, "d_ic_97.5": 1.19830336824324, "observacao": null, "significativo": 0.0}, {"variavel": "edu_years", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.347067706288475, "p_shapiro_part": 0.0191850404869577, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 42.0, "gl": null, "p_valor": 0.898325695349125, "d_cohen": -0.102142301817742, "d_ic_2.5": -1.1216435094703, "d_ic_97.5": 0.886790502687041, "observacao": null, "significativo": 0.0}, {"variavel": "inc_agri", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.428737413805277, "p_shapiro_part": 2.55535270423384e-06, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 48.0, "gl": null, "p_valor": 0.518826121108522, "d_cohen": 0.269473559201804, "d_ic_2.5": -0.77554209555169, "d_ic_97.5": 0.65466805424122, "observacao": null, "significativo": 0.0}, {"variavel": "inc_animal", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.000130978175851881, "p_shapiro_part": 5.08760175570661e-07, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 36.0, "gl": null, "p_valor": 0.730614244612726, "d_cohen": -0.624545690463286, "d_ic_2.5": -2.01712004340819, "d_ic_97.5": 0.672839653605495, "observacao": null, "significativo": 0.0}, {"variavel": "inc_aniprod", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.000130978175851881, "p_shapiro_part": 0.000785857268650502, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 22.0, "gl": null, "p_valor": 0.118572239959109, "d_cohen": 0.797081278549473, "d_ic_2.5": 0.488193004328016, "d_ic_97.5": 1.22921079549361, "observacao": null, "significativo": 0.0}, {"variavel": "inc_forestprod", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": null, "p_shapiro_part": null, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 40.0, "gl": null, "p_valor": null, "d_cohen": null, "d_ic_2.5": null, "d_ic_97.5": null, "observacao": "Variavel com variancia zero em ao menos um grupo; normalidade nao testavel", "significativo": null}, {"variavel": "inc_fishing", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": null, "p_shapiro_part": null, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 40.0, "gl": null, "p_valor": null, "d_cohen": null, "d_ic_2.5": null, "d_ic_97.5": null, "observacao": "Variavel com variancia zero em ao menos um grupo; normalidade nao testavel", "significativo": null}, {"variavel": "inc_otherprod", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.0389979426752081, "p_shapiro_part": 1.06695723067288e-07, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 53.0, "gl": null, "p_valor": 0.132235993739532, "d_cohen": -1.27423147560206, "d_ic_2.5": -3.0956823599661, "d_ic_97.5": 0.411877235523957, "observacao": null, "significativo": 0.0}, {"variavel": "inc_service", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.000130978175851881, "p_shapiro_part": 4.63650743645395e-07, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 34.0, "gl": null, "p_valor": 0.568952576380199, "d_cohen": 0.340532934999796, "d_ic_2.5": -0.397205857502237, "d_ic_97.5": 0.789435339452816, "observacao": null, "significativo": 0.0}, {"variavel": "inc_nonlabor", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.804630421481076, "p_shapiro_part": 0.00322531226056678, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 56.5, "gl": null, "p_valor": 0.179955283229778, "d_cohen": -0.813794152094322, "d_ic_2.5": -2.54753302519852, "d_ic_97.5": 0.179555948873378, "observacao": null, "significativo": 0.0}, {"variavel": "inc_seeds", "n_nao_participante": 4, "n_participante": 16, "p_shapiro_nao_part": 0.00754909332275834, "p_shapiro_part": 5.06264912286375e-08, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 41.0, "gl": null, "p_valor": 0.291161009672712, "d_cohen": 0.22995199035474, "d_ic_2.5": -2.28736910363587, "d_ic_97.5": 0.512236826034237, "observacao": null, "significativo": 0.0}, {"variavel": "inc_pulp", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": null, "p_shapiro_part": 4.55310816542029e-08, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 37.5, "gl": null, "p_valor": 0.654720846018577, "d_cohen": 0.281365716935569, "d_ic_2.5": 0.281365716935569, "d_ic_97.5": 0.523486830339085, "observacao": "Variavel com variancia zero em ao menos um grupo; normalidade nao testavel", "significativo": 0.0}, {"variavel": "inc_jucara", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.000688928619186485, "p_shapiro_part": 4.82922124707947e-08, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 47.5, "gl": null, "p_valor": 0.439244286942105, "d_cohen": 0.261978166762193, "d_ic_2.5": -1.65645162558133, "d_ic_97.5": 0.524593758685494, "observacao": null, "significativo": 0.0}, {"variavel": "inc_month", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.0879108378087303, "p_shapiro_part": 0.000129069805556616, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum exact test", "estatistica": 47.0, "gl": null, "p_valor": 0.602584893606565, "d_cohen": 0.0597050528517263, "d_ic_2.5": -1.15482429929903, "d_ic_97.5": 0.556541576786068, "observacao": null, "significativo": 0.0}, {"variavel": "coop_years", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.000130978175851881, "p_shapiro_part": 4.39469669863819e-07, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 43.0, "gl": null, "p_valor": 0.734599788799581, "d_cohen": -0.129597494714594, "d_ic_2.5": -1.59164485150844, "d_ic_97.5": 0.609953299395281, "observacao": null, "significativo": 0.0}, {"variavel": "assoc_years", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.00647000075166546, "p_shapiro_part": 0.000804024821329651, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 36.5, "gl": null, "p_valor": 0.783266616030786, "d_cohen": 0.0859848176567059, "d_ic_2.5": -1.02861003374328, "d_ic_97.5": 1.04267214522993, "observacao": null, "significativo": 0.0}, {"variavel": "insv_scale", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.384180819395714, "p_shapiro_part": 0.0194816295135723, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 23.5, "gl": null, "p_valor": 0.177764331813543, "d_cohen": 0.663147019273618, "d_ic_2.5": -0.276555092127846, "d_ic_97.5": 2.30935393704206, "observacao": null, "significativo": 0.0}, {"variavel": "rv_scale", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.0459543180109917, "p_shapiro_part": 3.81375957455415e-05, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 47.5, "gl": null, "p_valor": 0.535341702762, "d_cohen": -0.446961965007371, "d_ic_2.5": -0.876616645055971, "d_ic_97.5": 0.193886949480982, "observacao": null, "significativo": 0.0}, {"variavel": "intent_seeds_scale", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.416161601911134, "p_shapiro_part": 0.0449588247538215, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 28.5, "gl": null, "p_valor": 0.360900618840632, "d_cohen": 0.435373822032009, "d_ic_2.5": -0.575396286096331, "d_ic_97.5": 1.49424693390908, "observacao": null, "significativo": 0.0}, {"variavel": "intent_pulp_scale", "n_nao_participante": 5, "n_participante": 16, "p_shapiro_nao_part": 0.0459543180109919, "p_shapiro_part": 0.00654851810961637, "distribuicao": "Nao normal", "teste_usado": "Wilcoxon rank sum test with continuity correction", "estatistica": 30.0, "gl": null, "p_valor": 0.419172421067431, "d_cohen": 0.339739017347332, "d_ic_2.5": -0.644884163369252, "d_ic_97.5": 1.22243824339474, "observacao": null, "significativo": 0.0}], "categ_inf": [{"variavel": "gender", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 2.14, "cramer_v": 0.0322748612183951, "v_ic_2.5": 0.0, "v_ic_97.5": 0.471498212804348, "observacao": null, "significativo": false}, {"variavel": "cons_unit", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.999999999999993, "min_freq_esperada": 0.48, "cramer_v": 0.185404962177392, "v_ic_2.5": 0.0620173672946042, "v_ic_97.5": 0.581218480110275, "observacao": null, "significativo": false}, {"variavel": "commid", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.182121971595654, "min_freq_esperada": 0.48, "cramer_v": 0.484122918275927, "v_ic_2.5": 0.20658859658945, "v_ic_97.5": 0.846913488832513, "observacao": null, "significativo": false}, {"variavel": "quilombola", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.606467148262814, "min_freq_esperada": 1.9, "cramer_v": 0.208301279585419, "v_ic_2.5": 0.015180847820957, "v_ic_97.5": 0.547722557505166, "observacao": null, "significativo": false}, {"variavel": "water_type", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 0.24, "cramer_v": 0.125, "v_ic_2.5": 0.0725476250110012, "v_ic_97.5": 0.27116307227332, "observacao": null, "significativo": false}, {"variavel": "energy_type", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 0.24, "cramer_v": 0.125, "v_ic_2.5": 0.0725476250110012, "v_ic_97.5": 0.288675134594813, "observacao": null, "significativo": false}, {"variavel": "hh_finances", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.4891640866873, "min_freq_esperada": 0.71, "cramer_v": 0.326830509313592, "v_ic_2.5": 0.137620470640795, "v_ic_97.5": 0.646112079326444, "observacao": null, "significativo": false}, {"variavel": "hh_decisions", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.643225711337158, "min_freq_esperada": 0.71, "cramer_v": 0.285043856274785, "v_ic_2.5": 0.131999740132649, "v_ic_97.5": 0.612372435695794, "observacao": null, "significativo": false}, {"variavel": "near_jucara", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 0.24, "cramer_v": 0.125, "v_ic_2.5": 0.0725476250110012, "v_ic_97.5": 0.288675134594813, "observacao": null, "significativo": false}, {"variavel": "member_coop", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 0.95, "cramer_v": 0.013558153613666, "v_ic_2.5": 0.0, "v_ic_97.5": 0.496032421669984, "observacao": null, "significativo": false}, {"variavel": "member_assoc", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.624355005159959, "min_freq_esperada": 1.67, "cramer_v": 0.158113883008419, "v_ic_2.5": 0.0, "v_ic_97.5": 0.496138938356834, "observacao": null, "significativo": false}, {"variavel": "payment_bf", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.262125902992776, "min_freq_esperada": 1.43, "cramer_v": 0.353553390593274, "v_ic_2.5": 0.157377895072927, "v_ic_97.5": 0.554700196225229, "observacao": null, "significativo": false}, {"variavel": "payment_retire", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.119416187527643, "min_freq_esperada": 2.14, "cramer_v": 0.419573195839137, "v_ic_2.5": 0.0656205743079527, "v_ic_97.5": 0.76696498884737, "observacao": null, "significativo": false}, {"variavel": "payment_support", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 0.24, "cramer_v": 0.125, "v_ic_2.5": 0.0725476250110012, "v_ic_97.5": 0.280975743474508, "observacao": null, "significativo": false}, {"variavel": "sell_seeds", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 0.228070175438597, "min_freq_esperada": 0.95, "cramer_v": 0.298279379500652, "v_ic_2.5": 0.013558153613666, "v_ic_97.5": 0.76696498884737, "observacao": null, "significativo": false}, {"variavel": "sell_pulp", "teste_usado": "Exato de Fisher", "estatistica": null, "gl": null, "p_valor": 1.0, "min_freq_esperada": 0.24, "cramer_v": 0.125, "v_ic_2.5": 0.0725476250110012, "v_ic_97.5": 0.258198889747161, "observacao": null, "significativo": false}]}
+</script>
+<script>
+(function(){
+  "use strict";
+  const DATA = JSON.parse(document.getElementById('report-data').textContent);
+
+  // ---------------- label maps ----------------
+  const QUANT_GROUPS = [
+    { title: "Perfil sociodemográfico", vars: ["age","hhsize","edu_years"] },
+    { title: "Organização social", vars: ["coop_years","assoc_years"] },
+    { title: "Renda", vars: ["inc_month","inc_agri","inc_animal","inc_aniprod","inc_forestprod","inc_fishing","inc_otherprod","inc_service","inc_nonlabor","inc_jucara","inc_seeds","inc_pulp"] },
+    { title: "Escalas psicológicas e comportamentais", vars: ["insv_scale","rv_scale","intent_seeds_scale","intent_pulp_scale"] }
+  ];
+
+  const QUANT_META = {
+    age: ["Idade","anos"], hhsize: ["Tamanho do domicílio","pessoas"], edu_years: ["Anos de estudo","anos"],
+    coop_years: ["Anos como cooperado(a)","anos"], assoc_years: ["Anos como associado(a)","anos"],
+    inc_month: ["Renda mensal total","R$"], inc_agri: ["Renda agrícola","R$"], inc_animal: ["Renda animal","R$"],
+    inc_aniprod: ["Renda de produtos animais","R$"], inc_forestprod: ["Renda de produtos florestais","R$"],
+    inc_fishing: ["Renda da pesca","R$"], inc_otherprod: ["Renda de outras produções","R$"],
+    inc_service: ["Renda de serviços","R$"], inc_nonlabor: ["Renda não laboral","R$"],
+    inc_jucara: ["Renda total de juçara","R$"], inc_seeds: ["Renda — venda de sementes","R$"],
+    inc_pulp: ["Renda — venda de polpa","R$"],
+    insv_scale: ["Valores instrumentais","escala"], rv_scale: ["Valores relacionais","escala"],
+    intent_seeds_scale: ["Intenção — venda de sementes","escala"], intent_pulp_scale: ["Intenção — venda de polpa","escala"]
+  };
+
+  const CATEG_GROUPS = [
+    { title: "Perfil", vars: ["gender","quilombola","cons_unit","commid"] },
+    { title: "Infraestrutura", vars: ["water_type","energy_type"] },
+    { title: "Economia doméstica", vars: ["hh_finances","hh_decisions"] },
+    { title: "Organização social", vars: ["member_coop","member_assoc"] },
+    { title: "Programas sociais", vars: ["payment_bf","payment_retire","payment_support"] },
+    { title: "Comportamento pró-ambiental", vars: ["sell_seeds","sell_pulp","near_jucara"] }
+  ];
+
+  const SIMNAO = {0:"Não", 1:"Sim"};
+  const CATEG_META = {
+    gender: ["Gênero", {0:"Mulher",1:"Homem"}],
+    quilombola: ["Quilombola", SIMNAO],
+    cons_unit: ["Unidade de conservação", {1:"APA Médio Ribeira",2:"RDS Barreiro-Anhemas",3:"RDS Pinheirinhos",4:"RDS B. do Turvo"}],
+    commid: ["Comunidade", {11:"Nhunguara",12:"Galvão",2:"Barreiro-Anhemas",3:"Pinheirinhos",41:"Cedro",42:"Ribeirão Grande/T.Seca"}],
+    water_type: ["Acesso à água", {1:"Rede pública",2:"Poço",3:"Poço comunitário",4:"Rio/açude/mina",5:"Cisterna",6:"Outra",99:"Não sabe"}],
+    energy_type: ["Acesso à energia", {1:"Rede pública",2:"Gerador comunitário",3:"Gerador particular",4:"Outra",99:"Não sabe"}],
+    hh_finances: ["Resp. pelas finanças", {0:"Homem",1:"Mulher",2:"Ambos"}],
+    hh_decisions: ["Resp. pelas decisões", {0:"Homem",1:"Mulher",2:"Ambos"}],
+    member_coop: ["Membro de cooperativa", SIMNAO],
+    member_assoc: ["Membro de associação", SIMNAO],
+    payment_bf: ["Recebe Bolsa Família", SIMNAO],
+    payment_retire: ["Recebe aposentadoria", SIMNAO],
+    payment_support: ["Recebe outro auxílio", SIMNAO],
+    sell_seeds: ["Já vendeu sementes", SIMNAO],
+    sell_pulp: ["Já vendeu polpa", SIMNAO],
+    near_jucara: ["Juçara próxima à propriedade", SIMNAO]
+  };
+
+  const CAT_PALETTE = ["#2F4B37","#5C2A46","#AD7F26","#8FA888","#A9758F","#6B5B95"];
+
+  // ---------------- helpers ----------------
+  function pct(x,d0,d1){ return ((x-d0)/(d1-d0))*100; }
+  function clamp(x,lo,hi){ return Math.max(lo, Math.min(hi,x)); }
+  function fmt(x,dec){
+    if (x==null || !isFinite(x)) return "—";
+    return x.toLocaleString('pt-BR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  }
+  function fmtMoney(x){
+    if (x==null || !isFinite(x)) return "—";
+    return "R$ " + Math.round(x).toLocaleString('pt-BR');
+  }
+  function fmtP(p){
+    if (p==null || !isFinite(p)) return "—";
+    if (p < 0.001) return "< 0,001";
+    return fmt(p,3);
+  }
+  function el(tag, cls, html){
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  // ---------------- dumbbell (descriptive quantitative) ----------------
+  function domainFor(a0,a1,b0,b1){
+    const lo = Math.min(a0,b0), hi = Math.max(a1,b1);
+    const span = (hi-lo) || Math.abs(hi) || 1;
+    return [lo - span*0.10, hi + span*0.10];
+  }
+
+  function dumbbellSVG(nao, part){
+    const [d0,d1] = domainFor(
+      Math.min(nao.minimo, nao.media-(nao.dp||0)), Math.max(nao.maximo, nao.media+(nao.dp||0)),
+      Math.min(part.minimo, part.media-(part.dp||0)), Math.max(part.maximo, part.media+(part.dp||0))
+    );
+    const x = v => clamp(pct(v,d0,d1),0,100);
+    const zero = (d0<=0 && d1>=0) ? x(0) : null;
+    let s = `<line x1="0" y1="10" x2="100" y2="10" class="mc-baseline"/>`;
+    if (zero!==null) s += `<line x1="${zero.toFixed(2)}" y1="1" x2="${zero.toFixed(2)}" y2="19" class="mc-zero"/>`;
+    if (nao.dp) s += `<line x1="${x(nao.media-nao.dp).toFixed(2)}" y1="14" x2="${x(nao.media+nao.dp).toFixed(2)}" y2="14" class="mc-sd mc-sd-nao"/>`;
+    if (part.dp) s += `<line x1="${x(part.media-part.dp).toFixed(2)}" y1="6" x2="${x(part.media+part.dp).toFixed(2)}" y2="6" class="mc-sd mc-sd-part"/>`;
+    s += `<line x1="${x(nao.media).toFixed(2)}" y1="14" x2="${x(part.media).toFixed(2)}" y2="6" class="mc-link"/>`;
+    s += `<circle cx="${x(nao.media).toFixed(2)}" cy="14" r="2.8" class="mc-dot mc-dot-nao"/>`;
+    s += `<circle cx="${x(part.media).toFixed(2)}" cy="6" r="2.8" class="mc-dot mc-dot-part"/>`;
+    return `<svg viewBox="0 0 100 20" preserveAspectRatio="none" class="mini-chart" aria-hidden="true">${s}</svg>`;
+  }
+
+  function renderQuantDesc(){
+    const host = document.getElementById('quant-desc-panels');
+    QUANT_GROUPS.forEach(group => {
+      const panel = el('div','theme-panel');
+      panel.appendChild(el('p','theme-panel-title', group.title));
+      group.vars.forEach(v => {
+        const rows = DATA.quant_desc.filter(r => r.variavel === v);
+        const nao = rows.find(r => r.psa_grupo === 'Nao participante');
+        const part = rows.find(r => r.psa_grupo === 'Participante');
+        if (!nao || !part) return;
+        const [label, unit] = QUANT_META[v] || [v, ""];
+        const isMoney = unit === "R$";
+        const row = el('div','dumbbell-row');
+        row.appendChild(el('div','dumbbell-label', `<span class="dumbbell-name">${label}</span><span class="dumbbell-unit">${unit}</span>`));
+        const chartHost = el('div','dumbbell-chart');
+        chartHost.innerHTML = dumbbellSVG(nao, part);
+        row.appendChild(chartHost);
+        const f = isMoney ? fmtMoney : (x => fmt(x,1));
+        row.appendChild(el('div','dumbbell-readout',
+          `<span class="r-nao">${f(nao.media)}</span><span class="r-sep">·</span><span class="r-part">${f(part.media)}</span>`));
+        panel.appendChild(row);
+      });
+      host.appendChild(panel);
+    });
+  }
+
+  // ---------------- categorical stacked bars ----------------
+  function renderCategDesc(){
+    const host = document.getElementById('categ-desc-panels');
+    CATEG_GROUPS.forEach(group => {
+      const panel = el('div','theme-panel');
+      panel.appendChild(el('p','theme-panel-title', group.title));
+      const grid = el('div','categ-grid');
+      group.vars.forEach(v => {
+        const [label, valueMap] = CATEG_META[v] || [v, {}];
+        const rows = DATA.categ_desc.filter(r => r.variavel === v);
+        const cats = [...new Set(rows.map(r => r.categoria))];
+        const colorOf = {}; cats.forEach((c,i) => colorOf[c] = CAT_PALETTE[i % CAT_PALETTE.length]);
+
+        const card = el('div','categ-card');
+        card.appendChild(el('p','categ-card-title', label));
+
+        ['Nao participante','Participante'].forEach(g => {
+          const gRows = rows.filter(r => r.psa_grupo === g).sort((a,b)=> cats.indexOf(a.categoria)-cats.indexOf(b.categoria));
+          const stackrow = el('div','stackrow');
+          stackrow.appendChild(el('span','stack-lbl', g === 'Nao participante' ? 'Não particip.' : 'Participante'));
+          const bar = el('div','stackbar');
+          gRows.forEach(r => {
+            const seg = el('span','stackseg');
+            seg.style.flex = String(Math.max(r.proporcao,0.002));
+            seg.style.background = colorOf[r.categoria];
+            seg.title = `${valueMap[r.categoria] || r.categoria}: ${(r.proporcao*100).toFixed(0)}% (n=${r.n})`;
+            bar.appendChild(seg);
+          });
+          stackrow.appendChild(bar);
+          card.appendChild(stackrow);
+        });
+
+        const legend = el('div','categ-legend');
+        cats.forEach(c => {
+          legend.appendChild(el('span','lg-item', `<span class="lg-dot" style="background:${colorOf[c]}"></span>${valueMap[c] != null ? valueMap[c] : c}`));
+        });
+        card.appendChild(legend);
+        grid.appendChild(card);
+      });
+      panel.appendChild(grid);
+      host.appendChild(panel);
+    });
+  }
+
+  // ---------------- forest plots (inferential) ----------------
+  function forestSVG(est, lo, hi, domain, showZero){
+    const [d0,d1] = domain;
+    if (est == null || !isFinite(est)){
+      return `<svg viewBox="0 0 100 20" class="mini-chart mini-chart-empty" aria-hidden="true"><line x1="0" y1="10" x2="100" y2="10" class="mc-baseline"/></svg>`;
+    }
+    const x = v => clamp(pct(v,d0,d1),0,100);
+    const zero = (showZero && d0<=0 && d1>=0) ? x(0) : null;
+    let s = `<line x1="0" y1="10" x2="100" y2="10" class="mc-baseline"/>`;
+    if (zero!==null) s += `<line x1="${zero.toFixed(2)}" y1="1" x2="${zero.toFixed(2)}" y2="19" class="mc-zero"/>`;
+    if (lo!=null && hi!=null){
+      s += `<line x1="${x(lo).toFixed(2)}" y1="10" x2="${x(hi).toFixed(2)}" y2="10" class="mc-ci"/>`;
+      s += `<line x1="${x(lo).toFixed(2)}" y1="6" x2="${x(lo).toFixed(2)}" y2="14" class="mc-cap"/>`;
+      s += `<line x1="${x(hi).toFixed(2)}" y1="6" x2="${x(hi).toFixed(2)}" y2="14" class="mc-cap"/>`;
+    }
+    s += `<circle cx="${x(est).toFixed(2)}" cy="10" r="3.2" class="mc-dot mc-dot-est"/>`;
+    return `<svg viewBox="0 0 100 20" preserveAspectRatio="none" class="mini-chart" aria-hidden="true">${s}</svg>`;
+  }
+
+  function renderForestQuant(){
+    const finite = x => x!=null && isFinite(x);
+    const dVals = DATA.quant_inf.flatMap(r => [r['d_ic_2.5'], r['d_ic_97.5']]).filter(finite);
+    const lo = Math.min(...dVals), hi = Math.max(...dVals);
+    const span = hi-lo;
+    const domain = [lo - span*0.08, hi + span*0.08];
+
+    document.getElementById('forest-quant-axis').innerHTML =
+      `<span>${fmt(domain[0],1)}</span><span>0</span><span>${fmt(domain[1],1)}</span>`;
+
+    const host = document.getElementById('forest-quant-rows');
+    const order = QUANT_GROUPS.flatMap(g => g.vars);
+    order.forEach(v => {
+      const r = DATA.quant_inf.find(row => row.variavel === v);
+      if (!r) return;
+      const [label] = QUANT_META[v] || [v];
+      const row = el('div','forest-row');
+      row.appendChild(el('div','dumbbell-label',
+        `<span class="dumbbell-name">${label}</span><span class="forest-test">${r.teste_usado ? r.teste_usado.replace('Wilcoxon rank sum test with continuity correction','Wilcoxon (aprox. normal)').replace('Wilcoxon rank sum exact test','Wilcoxon (exato)') : '—'}</span>`));
+      const chartHost = el('div','dumbbell-chart');
+      chartHost.innerHTML = forestSVG(r.d_cohen, r['d_ic_2.5'], r['d_ic_97.5'], domain, true);
+      row.appendChild(chartHost);
+      const estTxt = r.d_cohen != null ? `d = ${fmt(r.d_cohen,2)}` : 'sem variação';
+      const ciTxt = (r['d_ic_2.5']!=null) ? `IC95% [${fmt(r['d_ic_2.5'],2)}; ${fmt(r['d_ic_97.5'],2)}] · p=${fmtP(r.p_valor)}` : '';
+      row.appendChild(el('div','forest-readout', `<span class="fest">${estTxt}</span><span class="fci">${ciTxt}</span>`));
+      host.appendChild(row);
+    });
+  }
+
+  function renderForestCateg(){
+    const finite = x => x!=null && isFinite(x);
+    const vVals = DATA.categ_inf.flatMap(r => [r['v_ic_2.5'], r['v_ic_97.5']]).filter(finite);
+    const hi = Math.max(1, Math.max(...vVals)*1.05);
+    const domain = [0, hi];
+
+    document.getElementById('forest-categ-axis').innerHTML =
+      `<span>0</span><span>0,3</span><span>${fmt(hi,1)}</span>`;
+
+    const host = document.getElementById('forest-categ-rows');
+    const order = CATEG_GROUPS.flatMap(g => g.vars);
+    order.forEach(v => {
+      const r = DATA.categ_inf.find(row => row.variavel === v);
+      if (!r) return;
+      const [label] = CATEG_META[v] || [v];
+      const row = el('div','forest-row');
+      row.appendChild(el('div','dumbbell-label',
+        `<span class="dumbbell-name">${label}</span><span class="forest-test">${r.teste_usado || '—'}</span>`));
+      const chartHost = el('div','dumbbell-chart');
+      chartHost.innerHTML = forestSVG(r.cramer_v, r['v_ic_2.5'], r['v_ic_97.5'], domain, false);
+      row.appendChild(chartHost);
+      const estTxt = `V = ${fmt(r.cramer_v,2)}`;
+      const ciTxt = `IC95% [${fmt(r['v_ic_2.5'],2)}; ${fmt(r['v_ic_97.5'],2)}] · p=${fmtP(r.p_valor)}`;
+      row.appendChild(el('div','forest-readout', `<span class="fest">${estTxt}</span><span class="fci">${ciTxt}</span>`));
+      host.appendChild(row);
+    });
+  }
+
+  // ---------------- appendix tables ----------------
+  function renderTableQuant(){
+    const t = document.getElementById('table-quant');
+    let h = `<thead><tr><th>Variável</th><th>n não part.</th><th>n particip.</th><th>Distribuição</th><th>Teste</th><th>Estatística</th><th>p</th><th>d de Cohen</th><th>IC 95%</th></tr></thead><tbody>`;
+    QUANT_GROUPS.flatMap(g=>g.vars).forEach(v => {
+      const r = DATA.quant_inf.find(row => row.variavel === v);
+      if (!r) return;
+      const [label] = QUANT_META[v] || [v];
+      h += `<tr><td>${label}</td><td>${r.n_nao_participante}</td><td>${r.n_participante}</td><td>${r.distribuicao||'—'}</td>` +
+           `<td>${(r.teste_usado||'—').replace('Wilcoxon rank sum test with continuity correction','Wilcoxon (aprox.)').replace('Wilcoxon rank sum exact test','Wilcoxon (exato)')}</td>` +
+           `<td>${fmt(r.estatistica,2)}</td><td>${fmtP(r.p_valor)}</td><td>${fmt(r.d_cohen,2)}</td>` +
+           `<td>[${fmt(r['d_ic_2.5'],2)}; ${fmt(r['d_ic_97.5'],2)}]</td></tr>`;
+    });
+    h += `</tbody>`;
+    t.innerHTML = h;
+  }
+
+  function renderTableCateg(){
+    const t = document.getElementById('table-categ');
+    let h = `<thead><tr><th>Variável</th><th>Teste</th><th>Freq. esp. mín.</th><th>p</th><th>V de Cramér</th><th>IC 95%</th></tr></thead><tbody>`;
+    CATEG_GROUPS.flatMap(g=>g.vars).forEach(v => {
+      const r = DATA.categ_inf.find(row => row.variavel === v);
+      if (!r) return;
+      const [label] = CATEG_META[v] || [v];
+      h += `<tr><td>${label}</td><td>${r.teste_usado||'—'}</td><td>${fmt(r.min_freq_esperada,2)}</td><td>${fmtP(r.p_valor)}</td>` +
+           `<td>${fmt(r.cramer_v,2)}</td><td>[${fmt(r['v_ic_2.5'],2)}; ${fmt(r['v_ic_97.5'],2)}]</td></tr>`;
+    });
+    h += `</tbody>`;
+    t.innerHTML = h;
+  }
+
+  renderQuantDesc();
+  renderCategDesc();
+  renderForestQuant();
+  renderForestCateg();
+  renderTableQuant();
+  renderTableCateg();
+})();
+</script>
+</body>
+</html>
